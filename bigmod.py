@@ -38,8 +38,9 @@ def run(d):
         del toks, it
         if de:
             dc += len(de); ds += sum(de)
-            x = max(de)
-            if x > dm: dm = x
+            if dm != 1000000:
+                x = max(de)
+                if x > dm: dm = x
             de.clear()
         if dom is None:
             dom = max(g, key=lambda s: len(g[s])); da = g[dom].append
