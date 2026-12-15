@@ -32,7 +32,7 @@ def main():
                     v = []
                 if v and len(v) == d.count(b'\n') + (d[-1:] != b'\n') \
                         and d.count(b'"service":"' + name + b'"') == len(v):
-                    ap(F % (name, len(v), d.count(b'"err"'),
+                    ap(F % (name, len(v), d.count(b'"status":"err"'),
                             sum(v), max(v)))
                     done = True
             else:
