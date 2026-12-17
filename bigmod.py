@@ -7,8 +7,10 @@ def run(f):
  while 1:
   chunk=f.read(65536)
   if not chunk:break
-  if chunk[-1]!=10:chunk+=f.readline()
   toks=chunk.translate(t).split(b',')
+  if chunk[-1]!=10:
+   rt=f.readline().translate(t).split(b',')
+   toks[-1]+=rt[0];toks+=rt[1:]
   it=iter(toks);next(it)
   for a,b,c in zip(it,it,it):
    if a==dom:
@@ -23,8 +25,7 @@ def run(f):
     g[a].append(I(c));continue
    if b[2]!=116:b,c=c,b
    er=b[10]==101;m=I(c)
-   if er and a==dom:
-    dea(m);continue
+   if er and a==dom:dea(m);continue
    l=g[a];l.append(m)
    if er:l[0]-=1
   del toks,it,chunk

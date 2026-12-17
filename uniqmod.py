@@ -1,7 +1,7 @@
-def run(d):
- rows={};nr=0;p=0;n=len(d)
+def run(d,name=None):
+ rows={};nr=p=0;n=len(d)
  while p<n:
-  e=p+65536
+  e=p+32768
   if e<n:
    e=d.rfind(b'\n',p,e)+1
    if e<=p:e=n

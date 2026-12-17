@@ -1,5 +1,5 @@
 def run(d,name):
- r=d;ds=b'{}\\":,servictaumok';ok=False
+ r=d;ds=b'{}\":,servictaumok';ok=False
  if any(48<=ch<=57 for ch in name):
   r=d.replace(b'"service":"'+name+b'"',b'')
   if b'v' in r:return None
